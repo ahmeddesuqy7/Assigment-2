@@ -11,6 +11,8 @@ class Shipment:
         self.destination = destination
         self.delivery_address = address
 
+    
+
     @property
     def estimated_cost(self):
         return self.delivery_fee + self.weight * 5
@@ -20,11 +22,15 @@ class Shipment:
             raise ValueError("Fee must be greater than 0")
         self.delivery_fee = fee
 
+    
+
     def print_shipment(self):
         print(f"Tracking Code : {self.tracking_code}")
         print(f"Description   : {self.description}")
         print(f"Weight        : {self.weight:g} KG")
         print(f"Delivery Fee  : {self.delivery_fee:g} EGP")
+
+
 
 
 class StandardShipment(Shipment):
@@ -41,6 +47,7 @@ class ExpressShipment(Shipment):
             raise ValueError("Extra fee must be >= 0")
         self.extra_fee = extra_fee
 
+    
     @property
     def estimated_cost(self):
         return super().estimated_cost + self.extra_fee
@@ -50,6 +57,7 @@ class ExpressShipment(Shipment):
         super().print_shipment()
         print(f"Extra Fee     : {self.extra_fee:g} EGP")
         print(f"Estimated Cost: {self.estimated_cost:g} EGP")
+        
 
 
 class InternationalShipment(Shipment):
@@ -60,6 +68,8 @@ class InternationalShipment(Shipment):
         self.destination_country = country
         self.customs_fee = customs_fee
 
+
+    
     @property
     def estimated_cost(self):
         return super().estimated_cost + self.customs_fee
@@ -98,6 +108,7 @@ class DeliveryCenter:
             return False
         self.__shipments.remove(s)
         return True
+        
 
     def print_all_shipments(self):
         print("=" * 40)
@@ -106,6 +117,7 @@ class DeliveryCenter:
         for s in self.__shipments:
             s.print_shipment()
             print("\n" + "-" * 40 + "\n")
+
 
 
 def read_shipment(kind):
@@ -137,6 +149,7 @@ if found:
     found.print_shipment()
 else:
     print("Shipment not found.")
+
 
 if center.remove_shipment(input("\nEnter tracking code to remove: ")):
     print("Shipment removed.\n")
